@@ -18,6 +18,7 @@ class ArcModuleProcessor(
 
     companion object {
         private const val ARC_MODULE_ANNOTATION = "cc.arccore.api.module.ModuleSpec"
+        private const val PLUGIN_SUFFIX = "@plugin"
     }
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
@@ -48,18 +49,38 @@ class ArcModuleProcessor(
         }
         val args = annotation?.arguments ?: emptyList()
         fun arg(name: String) = args.find { it.name?.asString() == name }?.value as? String ?: ""
+        fun arrayArg(name: String): List<String> {
+            val value = args.find { it.name?.asString() == name }?.value
+            return (value as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
+        }
 
         val id = arg("id")
         val name = arg("name").ifBlank { id }
         val version = arg("version").ifBlank { "1.0.0" }
         val description = arg("description")
+        val authors = arrayArg("authors")
+        val libraries = arrayArg("libraries")
+
+        // `dependencies` mixes ARC modules and Bukkit plugins; plugins are marked
+        // with the `@plugin` suffix and routed to the manifest's dependPlugins field.
+        val (pluginEntries, moduleEntries) = arrayArg("dependencies")
+            .map { it.trim() }
+            .partition { it.endsWith(PLUGIN_SUFFIX, ignoreCase = true) }
+        val depends = moduleEntries.filter { it.isNotBlank() }
+        val dependPlugins = pluginEntries
+            .map { it.dropLast(PLUGIN_SUFFIX.length).trim() }
+            .filter { it.isNotBlank() }
 
         val manifestJson = MetadataJsonGenerator.generateModuleManifest(
             id = id,
             name = name,
             version = version,
             mainClass = qualifiedName,
-            description = description
+            description = description,
+            authors = authors,
+            depends = depends,
+            dependPlugins = dependPlugins,
+            libraries = libraries
         )
 
         ResourceFileWriter.write(

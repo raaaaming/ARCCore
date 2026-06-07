@@ -4,6 +4,7 @@ import cc.arccore.api.ArcAPI
 import cc.arccore.api.lifecycle.LifecycleObserver
 import cc.arccore.api.module.ModuleContainer
 import cc.arccore.api.module.ModuleState
+import cc.arccore.loader.library.LibraryResolver
 import cc.arccore.loader.loader.DefaultModuleLoader
 import cc.arccore.loader.loader.DefaultModuleRegistry
 import cc.arccore.loader.loader.ModuleContextFactory
@@ -62,13 +63,21 @@ class ModuleRuntime(
         }
 
         val registry: ModuleRegistry = DefaultModuleRegistry()
+        val pluginClassLoaderResolver: (String) -> ClassLoader? = if (plugin != null) {
+            { name -> plugin.server.pluginManager.getPlugin(name)?.javaClass?.classLoader }
+        } else {
+            { null }
+        }
+        val libraryResolver = LibraryResolver(modulesDirectory.parent.resolve("libraries"))
         val loader = DefaultModuleLoader(
             arcAPI = arcAPI,
             metadataReader = metadataReader,
             parentClassLoader = parentClassLoader,
             modulesDataFolder = modulesDataFolder,
             registry = registry,
-            contextFactory = contextFactory
+            contextFactory = contextFactory,
+            pluginClassLoaderResolver = pluginClassLoaderResolver,
+            libraryResolver = libraryResolver
         )
 
         this.moduleLoader = loader

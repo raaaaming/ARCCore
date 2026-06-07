@@ -7,6 +7,7 @@ import cc.arccore.api.module.ModuleDescription
 import cc.arccore.loader.ModuleClassLoader
 import cc.arccore.loader.classloader.ClassLoaderStrategy
 import cc.arccore.loader.classloader.SharedClassFilter
+import cc.arccore.loader.library.LibraryResolver
 import cc.arccore.loader.loader.exception.DuplicateModuleException
 import cc.arccore.loader.loader.exception.ModuleInstantiationException
 import cc.arccore.loader.metadata.ModuleMetadataReader
@@ -21,7 +22,9 @@ class ModuleLoadPipeline(
     private val parentClassLoader: ClassLoader,
     private val modulesDataFolder: Path,
     private val registry: ModuleRegistry,
-    private val contextFactory: ModuleContextFactory = SimpleModuleContextFactory()
+    private val contextFactory: ModuleContextFactory = SimpleModuleContextFactory(),
+    private val pluginClassLoaderResolver: (String) -> ClassLoader? = { null },
+    private val libraryResolver: LibraryResolver? = null
 ) {
     private val log = Logger.getLogger(ModuleLoadPipeline::class.java.name)
     private val discovery = ModuleDiscovery()
@@ -86,11 +89,30 @@ class ModuleLoadPipeline(
         jarPath: Path,
         fileName: String
     ): ModuleClassLoader? {
-        val urls = try {
-            arrayOf(jarPath.toUri().toURL())
+        val jarUrl = try {
+            jarPath.toUri().toURL()
         } catch (e: Exception) {
             log.severe("Invalid jar URL for $fileName: ${e.message}")
             return null
+        }
+
+        val libraryUrls: List<URL> = if (description.libraries.isNotEmpty() && libraryResolver != null) {
+            libraryResolver.resolve(description.libraries)
+        } else {
+            if (description.libraries.isNotEmpty()) {
+                log.warning("Module '${description.id}' declares libraries but no LibraryResolver is configured")
+            }
+            emptyList()
+        }
+
+        val urls = (listOf(jarUrl) + libraryUrls).toTypedArray()
+
+        val pluginClassLoaders = description.dependPlugins.mapNotNull { pluginName ->
+            val loader = pluginClassLoaderResolver(pluginName)
+            if (loader == null) {
+                log.warning("Module '${description.id}' declares dependPlugins '$pluginName' but it is not loaded")
+            }
+            loader
         }
 
         return try {
@@ -99,7 +121,8 @@ class ModuleLoadPipeline(
                 urls = urls,
                 parent = parentClassLoader,
                 strategy = ClassLoaderStrategy.HYBRID,
-                sharedFilter = SharedClassFilter.default()
+                sharedFilter = SharedClassFilter.default(),
+                pluginClassLoaders = pluginClassLoaders
             )
         } catch (e: Exception) {
             log.severe("Failed to create ClassLoader for module '${description.id}': ${e.message}")

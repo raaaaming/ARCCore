@@ -22,3 +22,11 @@ class DuplicateModuleException(
 ) : LoaderException(
     "Duplicate module id '$moduleId' in jars: $existingJar, $duplicateJar"
 )
+
+class CircularDependencyException(
+    val moduleIds: List<String>,
+    cause: Throwable? = null
+) : LoaderException(
+    "Circular dependency detected among modules: ${moduleIds.sorted()}",
+    cause
+)

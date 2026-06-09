@@ -15,6 +15,7 @@ import cc.arccore.loader.loader.SimpleModuleContextFactory
 import cc.arccore.loader.metadata.ModuleMetadataReader
 import cc.arccore.runtime.context.DefaultModuleContextFactory
 import cc.arccore.runtime.context.async.AsyncRuntimeAccess
+import cc.arccore.runtime.dependency.GraphIntegration
 import cc.arccore.runtime.resource.ResourceTracker
 import cc.arccore.runtime.unload.DefaultModuleUnloadManager
 import org.bukkit.plugin.Plugin
@@ -39,6 +40,7 @@ class ModuleRuntime(
     init {
         val orch = LifecycleOrchestrator()
         this.orchestrator = orch
+        val graphIntegration = GraphIntegration(orchestrator = orch)
 
         val unloadManager = DefaultModuleUnloadManager(
             unregisterFromRegistry = {},
@@ -48,7 +50,8 @@ class ModuleRuntime(
 
         val defaultManager = DefaultModuleLifecycleManager(
             orchestrator = orch,
-            unloadManager = unloadManager
+            unloadManager = unloadManager,
+            graphIntegration = graphIntegration
         )
 
         val contextFactory: ModuleContextFactory = if (plugin != null) {

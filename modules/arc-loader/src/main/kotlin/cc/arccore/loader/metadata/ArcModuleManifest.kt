@@ -20,6 +20,7 @@ package cc.arccore.loader.metadata
  * @property depends Hard dependency expressions (module IDs or ID:versionRange).
  * @property softDepends Soft/optional dependency expressions.
  * @property loadBefore Module IDs that should load after this one.
+ * @property exports Package prefixes this module exports to modules that depend on it.
  * @property apiVersion ARC API version requirement.
  * @property website Project website URL.
  */
@@ -36,6 +37,7 @@ data class ArcModuleManifest(
     val loadBefore: List<String> = emptyList(),
     val dependPlugins: List<String> = emptyList(),
     val libraries: List<String> = emptyList(),
+    val exports: List<String> = emptyList(),
     val apiVersion: String = "1.0",
     val website: String = ""
 )

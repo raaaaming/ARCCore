@@ -54,6 +54,7 @@ object MetadataJsonGenerator {
         depends: List<String> = emptyList(),
         dependPlugins: List<String> = emptyList(),
         libraries: List<String> = emptyList(),
+        exports: List<String> = emptyList(),
         apiVersion: String = "1.0"
     ): String = buildString {
         append("{")
@@ -66,6 +67,7 @@ object MetadataJsonGenerator {
         if (depends.isNotEmpty()) append(",\"depends\":${jsonStringArray(depends)}")
         if (dependPlugins.isNotEmpty()) append(",\"dependPlugins\":${jsonStringArray(dependPlugins)}")
         if (libraries.isNotEmpty()) append(",\"libraries\":${jsonStringArray(libraries)}")
+        if (exports.isNotEmpty()) append(",\"exports\":${jsonStringArray(exports)}")
         append(",\"apiVersion\":\"$apiVersion\"")
         append("}")
     }

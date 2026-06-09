@@ -13,6 +13,10 @@ package cc.arccore.api.module
  *     plugin's classloader into this module so its classes are directly accessible.
  * @property libraries Maven coordinates (`groupId:artifactId:version`) auto-downloaded from
  *   Maven Central on load, e.g. `"org.xerial:sqlite-jdbc:3.43.0"`.
+ * @property exports Package prefixes this module makes visible to modules that declare a
+ *   dependency on it, e.g. `"com.example.api"` (covers that package and its subpackages).
+ *   A module exports nothing by default; only exported types can be referenced — and their
+ *   registered services consumed type-safely (no reflection) — across the module boundary.
  */
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.SOURCE)
@@ -23,5 +27,6 @@ annotation class ModuleSpec(
     val description: String = "",
     val authors: Array<String> = [],
     val dependencies: Array<String> = [],
-    val libraries: Array<String> = []
+    val libraries: Array<String> = [],
+    val exports: Array<String> = []
 )

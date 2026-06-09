@@ -7,6 +7,7 @@ import cc.arccore.api.module.ModuleContext
 import cc.arccore.api.module.ModuleDescription
 import cc.arccore.loader.ModuleClassLoader
 import cc.arccore.loader.classloader.ClassLoaderStrategy
+import cc.arccore.loader.classloader.ModuleClassVisibility
 import cc.arccore.loader.classloader.SharedClassFilter
 import cc.arccore.loader.library.LibraryResolver
 import cc.arccore.loader.loader.exception.CircularDependencyException
@@ -226,6 +227,15 @@ class ModuleLoadPipeline(
             description.dependencies.map { it.id }
         ) { id -> registry.get(id)?.context as? ClassLoaderHolder }
 
+        // Expose only the packages this module declares via @ModuleSpec(exports=...).
+        // Combined with the dependency wiring above, this lets a dependent module load
+        // these types across the module boundary and consume the services type-safely.
+        val visibility = ModuleClassVisibility(
+            moduleId = description.id,
+            exportedPackages = description.exports.toSet(),
+            importedModules = description.dependencies.map { it.id }.toSet()
+        )
+
         return try {
             ModuleClassLoader(
                 moduleId = description.id,
@@ -233,6 +243,7 @@ class ModuleLoadPipeline(
                 parent = parentClassLoader,
                 strategy = ClassLoaderStrategy.HYBRID,
                 sharedFilter = SharedClassFilter.default(),
+                visibility = visibility,
                 dependencyClassLoaders = dependencyLoaders,
                 pluginClassLoaders = pluginClassLoaders
             )

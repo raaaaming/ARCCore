@@ -180,7 +180,8 @@ object MetadataValidator {
             libraries = manifest.libraries,
             mainClass = manifest.main,
             apiVersion = manifest.apiVersion.ifBlank { "1.0" },
-            website = manifest.website
+            website = manifest.website,
+            exports = manifest.exports
         )
     }
 

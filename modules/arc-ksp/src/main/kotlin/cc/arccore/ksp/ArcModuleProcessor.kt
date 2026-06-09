@@ -60,6 +60,7 @@ class ArcModuleProcessor(
         val description = arg("description")
         val authors = arrayArg("authors")
         val libraries = arrayArg("libraries")
+        val exports = arrayArg("exports")
 
         // `dependencies` mixes ARC modules and Bukkit plugins; plugins are marked
         // with the `@plugin` suffix and routed to the manifest's dependPlugins field.
@@ -80,7 +81,8 @@ class ArcModuleProcessor(
             authors = authors,
             depends = depends,
             dependPlugins = dependPlugins,
-            libraries = libraries
+            libraries = libraries,
+            exports = exports
         )
 
         ResourceFileWriter.write(

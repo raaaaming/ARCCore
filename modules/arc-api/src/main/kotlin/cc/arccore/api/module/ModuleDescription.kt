@@ -16,7 +16,8 @@ data class ModuleDescription(
     val libraries: List<String>,
     val mainClass: String,
     val apiVersion: String,
-    val website: String
+    val website: String,
+    val exports: List<String> = emptyList()
 ) {
     companion object {
         val EMPTY = ModuleDescription(
@@ -32,7 +33,8 @@ data class ModuleDescription(
             libraries = emptyList(),
             mainClass = "",
             apiVersion = "1.0",
-            website = ""
+            website = "",
+            exports = emptyList()
         )
 
         @JvmStatic

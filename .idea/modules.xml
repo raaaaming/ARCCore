@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-bootstrap/ARCCore.arc-bootstrap.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-bootstrap/ARCCore.arc-bootstrap.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-core/ARCCore.arc-core.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-core/ARCCore.arc-core.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-coroutine/ARCCore.arc-coroutine.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-coroutine/ARCCore.arc-coroutine.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-diagnostics/ARCCore.arc-diagnostics.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-diagnostics/ARCCore.arc-diagnostics.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-event/ARCCore.arc-event.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-event/ARCCore.arc-event.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-runtime-migration/ARCCore.arc-runtime-migration.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-runtime-migration/ARCCore.arc-runtime-migration.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-runtime-snapshot/ARCCore.arc-runtime-snapshot.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-runtime-snapshot/ARCCore.arc-runtime-snapshot.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-runtime/ARCCore.arc-runtime.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-runtime/ARCCore.arc-runtime.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-scheduler/ARCCore.arc-scheduler.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-scheduler/ARCCore.arc-scheduler.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/modules/arc-zero-downtime/ARCCore.arc-zero-downtime.main.iml" filepath="$PROJECT_DIR$/.idea/modules/modules/arc-zero-downtime/ARCCore.arc-zero-downtime.main.iml" />
+    </modules>
+  </component>
+</project>

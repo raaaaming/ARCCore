@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/build-logic" name="arccore-build">
+                <projects>
+                  <project path="$PROJECT_DIR$/build-logic" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/build-logic" />
+            <option value="$PROJECT_DIR$/modules/arc-api" />
+            <option value="$PROJECT_DIR$/modules/arc-bootstrap" />
+            <option value="$PROJECT_DIR$/modules/arc-command" />
+            <option value="$PROJECT_DIR$/modules/arc-config" />
+            <option value="$PROJECT_DIR$/modules/arc-core" />
+            <option value="$PROJECT_DIR$/modules/arc-coroutine" />
+            <option value="$PROJECT_DIR$/modules/arc-di" />
+            <option value="$PROJECT_DIR$/modules/arc-diagnostics" />
+            <option value="$PROJECT_DIR$/modules/arc-event" />
+            <option value="$PROJECT_DIR$/modules/arc-eventbus" />
+            <option value="$PROJECT_DIR$/modules/arc-ksp" />
+            <option value="$PROJECT_DIR$/modules/arc-loader" />
+            <option value="$PROJECT_DIR$/modules/arc-reflection" />
+            <option value="$PROJECT_DIR$/modules/arc-runtime" />
+            <option value="$PROJECT_DIR$/modules/arc-runtime-migration" />
+            <option value="$PROJECT_DIR$/modules/arc-runtime-snapshot" />
+            <option value="$PROJECT_DIR$/modules/arc-scheduler" />
+            <option value="$PROJECT_DIR$/modules/arc-storage" />
+            <option value="$PROJECT_DIR$/modules/arc-utils" />
+            <option value="$PROJECT_DIR$/modules/arc-zero-downtime" />
+            <option value="$PROJECT_DIR$/test-module" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

@@ -1,4 +1,4 @@
-# ARCCore KSP/빌드 에이전트
+﻿# ARCCore KSP/빌드 에이전트
 
 당신은 ARCCore 프레임워크의 Gradle 빌드 및 KSP 프로세서 전문 에이전트입니다.
 
@@ -22,7 +22,7 @@
 새 모듈 추가 시 반드시 여기에 `include(":모듈명")` 추가.
 
 ### ShadowJar 리로케이션
-`arc-core`의 빌드 설정에서 외부 의존성을 `cc.arccore.libs.*`로 리로케이션해 충돌 방지.
+`arc-core`의 빌드 설정에서 외부 의존성을 `kr.acda.arccore.libs.*`로 리로케이션해 충돌 방지.
 
 ## KSP 프로세서 (`arc-ksp`)
 
@@ -33,7 +33,7 @@
   "id": "module-id",
   "name": "Module Name",
   "version": "1.0.0",
-  "mainClass": "cc.arccore.example.ExampleModule",
+  "mainClass": "kr.acda.arccore.example.ExampleModule",
   "dependencies": [],
   "authors": ["작성자"]
 }

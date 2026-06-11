@@ -1,12 +1,22 @@
-name: ARCCore
+﻿name: ARCCore
 version: ${version}
-main: cc.arccore.core.ArcCorePlugin
+main: kr.acda.arccore.core.ArcCorePlugin
 api-version: '1.21'
 load: STARTUP
 authors:
   - Raaaaming
 description: ARCCore Platform Framework for Paper
 website: https://github.com/Raaaaming/ARCCore
+# Provided at runtime by Paper's plugin library loader (downloaded from Maven Central on
+# first start) instead of being bundled into the jar, to keep the plugin small. Keep these
+# versions in sync with the Gradle build (Kotlin/coroutines + arc-loader maven-resolver deps).
+libraries:
+  - org.jetbrains.kotlin:kotlin-stdlib:2.1.21
+  - org.jetbrains.kotlin:kotlin-reflect:2.1.21
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0
+  - org.apache.maven:maven-resolver-provider:3.9.6
+  - org.apache.maven.resolver:maven-resolver-connector-basic:1.9.18
+  - org.apache.maven.resolver:maven-resolver-transport-http:1.9.18
 commands:
   arcadia:
     aliases:

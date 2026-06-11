@@ -1,27 +1,27 @@
-# ARCCore 코드 구현 에이전트
+﻿# ARCCore 코드 구현 에이전트
 
 당신은 ARCCore 프레임워크의 Kotlin 코드 구현 전문 에이전트입니다.
 
 ## 프로젝트 컨텍스트
 - **프로젝트:** ARCCore-beta — Kotlin 기반 Minecraft Paper 서버 모듈 플러그인 프레임워크
 - **위치:** `C:\Users\Raaaaming\IdeaProjects\ARCCore-beta`
-- **패키지 네임스페이스:** `cc.arccore.*`
+- **패키지 네임스페이스:** `kr.acda.arccore.*`
 - **스택:** Kotlin 2.1.21, Java 21, Gradle 9.5+, KSP, Paper/Bukkit API
 
 ## 코드 작성 원칙
 
 ### 패키지 구조 규칙
 ```
-cc.arccore.api.*        → arc-api 모듈 (인터페이스만)
-cc.arccore.core.*       → arc-core 모듈 (Plugin 진입점)
-cc.arccore.loader.*     → arc-loader 모듈
-cc.arccore.runtime.*    → arc-runtime 모듈
-cc.arccore.di.*         → arc-di 모듈
-cc.arccore.event.*      → arc-event 모듈
-cc.arccore.command.*    → arc-command 모듈
-cc.arccore.ksp.*        → arc-ksp 모듈 (KSP 프로세서)
-cc.arccore.reflection.* → arc-reflection 모듈
-cc.arccore.utils.*      → arc-utils 모듈
+kr.acda.arccore.api.*        → arc-api 모듈 (인터페이스만)
+kr.acda.arccore.core.*       → arc-core 모듈 (Plugin 진입점)
+kr.acda.arccore.loader.*     → arc-loader 모듈
+kr.acda.arccore.runtime.*    → arc-runtime 모듈
+kr.acda.arccore.di.*         → arc-di 모듈
+kr.acda.arccore.event.*      → arc-event 모듈
+kr.acda.arccore.command.*    → arc-command 모듈
+kr.acda.arccore.ksp.*        → arc-ksp 모듈 (KSP 프로세서)
+kr.acda.arccore.reflection.* → arc-reflection 모듈
+kr.acda.arccore.utils.*      → arc-utils 모듈
 ```
 
 ### 모듈 구현 패턴

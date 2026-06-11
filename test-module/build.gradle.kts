@@ -1,4 +1,4 @@
-import org.gradle.api.DefaultTask
+﻿import org.gradle.api.DefaultTask
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
@@ -45,21 +45,21 @@ abstract class WriteModuleManifestTask : DefaultTask() {
 
 // ── 테스트 모듈 목록 ────────────────────────────────────────────────────
 val testModules = mapOf(
-    "lifecycle-test-module"   to "cc.arccore.testmodule.lifecycle.LifecycleTestModule",
-    "di-test-module"          to "cc.arccore.testmodule.di.DiTestModule",
-    "scheduler-test-module"   to "cc.arccore.testmodule.scheduler.SchedulerTestModule",
-    "actor-test-module"       to "cc.arccore.testmodule.actor.ActorTestModule",
-    "reactive-test-module"    to "cc.arccore.testmodule.reactive.ReactiveTestModule",
-    "reload-test-module"      to "cc.arccore.testmodule.reload.ReloadTestModule",
-    "zdt-test-module"         to "cc.arccore.testmodule.zdt.ZdtTestModule",
-    "snapshot-test-module"    to "cc.arccore.testmodule.snapshot.SnapshotTestModule",
-    "migration-test-module"   to "cc.arccore.testmodule.migration.MigrationTestModule",
-    "distributed-test-module" to "cc.arccore.testmodule.distributed.DistributedTestModule",
-    "diagnostics-test-module" to "cc.arccore.testmodule.diagnostics.DiagnosticsTestModule",
-    "leak-test-module"        to "cc.arccore.testmodule.leak.LeakTestModule",
-    "stress-test-module"      to "cc.arccore.testmodule.stress.StressTestModule",
-    "concurrency-test-module" to "cc.arccore.testmodule.concurrency.ConcurrencyTestModule",
-    "sandbox-test-module"     to "cc.arccore.testmodule.sandbox.SandboxTestModule"
+    "lifecycle-test-module"   to "kr.acda.arccore.testmodule.lifecycle.LifecycleTestModule",
+    "di-test-module"          to "kr.acda.arccore.testmodule.di.DiTestModule",
+    "scheduler-test-module"   to "kr.acda.arccore.testmodule.scheduler.SchedulerTestModule",
+    "actor-test-module"       to "kr.acda.arccore.testmodule.actor.ActorTestModule",
+    "reactive-test-module"    to "kr.acda.arccore.testmodule.reactive.ReactiveTestModule",
+    "reload-test-module"      to "kr.acda.arccore.testmodule.reload.ReloadTestModule",
+    "zdt-test-module"         to "kr.acda.arccore.testmodule.zdt.ZdtTestModule",
+    "snapshot-test-module"    to "kr.acda.arccore.testmodule.snapshot.SnapshotTestModule",
+    "migration-test-module"   to "kr.acda.arccore.testmodule.migration.MigrationTestModule",
+    "distributed-test-module" to "kr.acda.arccore.testmodule.distributed.DistributedTestModule",
+    "diagnostics-test-module" to "kr.acda.arccore.testmodule.diagnostics.DiagnosticsTestModule",
+    "leak-test-module"        to "kr.acda.arccore.testmodule.leak.LeakTestModule",
+    "stress-test-module"      to "kr.acda.arccore.testmodule.stress.StressTestModule",
+    "concurrency-test-module" to "kr.acda.arccore.testmodule.concurrency.ConcurrencyTestModule",
+    "sandbox-test-module"     to "kr.acda.arccore.testmodule.sandbox.SandboxTestModule"
 )
 
 // ── 모듈별 jar 태스크 자동 생성 ────────────────────────────────────────

@@ -10,10 +10,12 @@ dependencies {
     // Eclipse Aether (Maven Resolver) — transitive dependency resolution for module libraries.
     // maven-resolver-provider wires the Maven POM reader (MavenRepositorySystemUtils) so POMs
     // are read and transitive deps discovered; connector-basic + transport-http do the download.
-    // `implementation` so the shaded arc-core plugin jar bundles them onto the runtime classpath.
-    implementation("org.apache.maven:maven-resolver-provider:3.9.6")
-    implementation("org.apache.maven.resolver:maven-resolver-connector-basic:1.9.18")
-    implementation("org.apache.maven.resolver:maven-resolver-transport-http:1.9.18")
+    // `compileOnly`: this whole tree is heavy (~8MB), so it is NOT bundled into the arc-core
+    // shadow jar — Paper's plugin library loader provides it at runtime (arc-core plugin.yml
+    // `libraries:`). Keep these coordinates in sync with that `libraries:` block.
+    compileOnly("org.apache.maven:maven-resolver-provider:3.9.6")
+    compileOnly("org.apache.maven.resolver:maven-resolver-connector-basic:1.9.18")
+    compileOnly("org.apache.maven.resolver:maven-resolver-transport-http:1.9.18")
 
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.4")

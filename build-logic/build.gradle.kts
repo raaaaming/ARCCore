@@ -1,4 +1,4 @@
-plugins {
+﻿plugins {
     `kotlin-dsl`
 }
 
@@ -16,19 +16,19 @@ gradlePlugin {
     plugins {
         register("arc-common") {
             id = "arc.common"
-            implementationClass = "cc.arccore.buildlogic.ArcCommonConvention"
+            implementationClass = "kr.acda.arccore.buildlogic.ArcCommonConvention"
         }
         register("arc-module") {
             id = "arc.module"
-            implementationClass = "cc.arccore.buildlogic.ArcModuleConvention"
+            implementationClass = "kr.acda.arccore.buildlogic.ArcModuleConvention"
         }
         register("arc-core-module") {
             id = "arc.core.module"
-            implementationClass = "cc.arccore.buildlogic.ArcCoreModuleConvention"
+            implementationClass = "kr.acda.arccore.buildlogic.ArcCoreModuleConvention"
         }
         register("arc-ksp-processor") {
             id = "arc.ksp.processor"
-            implementationClass = "cc.arccore.buildlogic.ArcKspProcessorConvention"
+            implementationClass = "kr.acda.arccore.buildlogic.ArcKspProcessorConvention"
         }
     }
 }
